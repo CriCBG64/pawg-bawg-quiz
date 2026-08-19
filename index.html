@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PAWG or BAWG? How THICC Are You?</title>
+<style>
+  :root{
+    --bg1:#19051d;
+    --bg2:#3a0b46;
+    --card:#2a1232cc;
+    --card2:#3c1747e8;
+    --text:#fff7fd;
+    --muted:#dcb9da;
+    --hot:#ff4fa7;
+    --pink:#ff76c6;
+    --purple:#a86bff;
+    --gold:#ffd768;
+    --good:#8cffd3;
+    --shadow:0 18px 55px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255,79,167,.22), transparent 28%),
+      radial-gradient(circle at 85% 20%, rgba(168,107,255,.22), transparent 30%),
+      radial-gradient(circle at 50% 85%, rgba(255,118,198,.14), transparent 32%),
+      linear-gradient(135deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+  }
+  .sparkles,.sparkles:before,.sparkles:after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
+      radial-gradient(circle, rgba(255,118,198,.7) 0 1px, transparent 1.5px);
+    background-size:70px 70px,110px 110px;
+    background-position:0 0,30px 40px;
+    opacity:.22;
+    animation:drift 22s linear infinite;
+  }
+  .sparkles:before{animation-duration:33s;transform:scale(1.2);opacity:.16}
+  .sparkles:after{animation-duration:45s;transform:scale(.9);opacity:.10}
+  @keyframes drift{to{background-position:180px 220px, -150px 190px}}
+  .wrap{width:min(920px,92vw);margin:0 auto;padding:44px 0 70px;position:relative;z-index:1}
+  .hero{text-align:center;margin-bottom:24px}
+  .eyebrow{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-size:.78rem}
+  h1{font-size:clamp(2.25rem,7vw,5rem);line-height:.92;margin:12px 0 12px;letter-spacing:-.045em;text-shadow:0 8px 30px rgba(255,79,167,.22)}
+  .gradient-text{background:linear-gradient(90deg,#fff,#ff93d6,#c89cff,#ffd768);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:720px;margin:0 auto;color:var(--muted);font-size:1.03rem;line-height:1.6}
+  .card{background:linear-gradient(180deg,rgba(73,26,82,.88),rgba(36,15,45,.92));border:1px solid rgba(255,255,255,.10);box-shadow:var(--shadow);border-radius:28px;backdrop-filter:blur(14px)}
+  .topbar{padding:16px 18px;margin:22px 0 18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  .progress-shell{height:14px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .progress{height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--purple),var(--gold));transition:width .35s ease;box-shadow:0 0 18px rgba(255,79,167,.45)}
+  .counter{font-weight:800;color:#f5d7ef;white-space:nowrap}
+  .quiz{padding:28px}
+  .question-wrap{animation:slideIn .35s ease}
+  @keyframes slideIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+  .qnum{color:var(--pink);font-weight:900;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+  .question{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.16;margin:10px 0 22px;font-weight:900;letter-spacing:-.02em}
+  .answers{display:grid;gap:12px}
+  .answer{width:100%;text-align:left;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.055);color:var(--text);padding:16px 17px;border-radius:18px;font-size:1rem;line-height:1.4;cursor:pointer;transition:.18s ease;display:flex;gap:12px;align-items:flex-start}
+  .answer:hover{transform:translateY(-2px);background:rgba(255,118,198,.12);border-color:rgba(255,118,198,.45)}
+  .answer:active{transform:scale(.99)}
+  .badge{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--hot),var(--purple));box-shadow:0 7px 18px rgba(255,79,167,.28)}
+  .meter-card{margin-top:18px;padding:18px 20px}
+  .meter-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.meter-head strong{font-size:.96rem}.meter-head span{color:var(--muted);font-size:.88rem}
+  .meter-shell{height:18px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .meter{height:100%;width:0;background:linear-gradient(90deg,#8cffd3,#ff76c6,#a86bff,#ffd768);transition:width .5s cubic-bezier(.2,.8,.2,1);position:relative}
+  .meter:after{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;background:rgba(255,255,255,.5);filter:blur(7px)}
+  .mini{margin-top:10px;color:var(--muted);font-size:.85rem}
+  .hidden{display:none!important}
+  .result{padding:30px;text-align:center}
+  .grade-orb{width:150px;height:150px;border-radius:50%;margin:8px auto 20px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff 0 5%,#ff9ad9 10%,#a86bff 48%,#4f145c 100%);box-shadow:0 0 0 10px rgba(255,255,255,.035),0 18px 60px rgba(168,107,255,.42);font-size:3.1rem;font-weight:1000;letter-spacing:-.06em;animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.035);box-shadow:0 0 0 14px rgba(255,255,255,.025),0 24px 72px rgba(255,79,167,.40)}}
+  .rank{color:var(--pink);font-weight:900;text-transform:uppercase;letter-spacing:.11em;font-size:.82rem}
+  .nickname{font-size:clamp(2rem,5vw,3.6rem);font-weight:1000;margin:8px 0 8px;line-height:1}
+  .scoreline{font-weight:800;color:#f4d7ef;margin:8px 0 18px}
+  .desc{max-width:680px;margin:0 auto;color:#efddea;line-height:1.7;font-size:1.02rem}
+  .status{margin:22px auto 0;display:inline-block;padding:11px 15px;border-radius:999px;background:rgba(140,255,211,.10);border:1px solid rgba(140,255,211,.30);color:var(--good);font-weight:900}
+  .result-meter{max-width:640px;margin:24px auto 0;text-align:left}
+  .result-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:7px}
+  .buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{border:none;border-radius:14px;padding:13px 18px;font-weight:900;cursor:pointer;font-size:.95rem;transition:.18s ease}
+  .btn.primary{background:linear-gradient(90deg,var(--hot),var(--purple));color:white;box-shadow:0 10px 28px rgba(255,79,167,.30)}
+  .btn.secondary{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.10)}
+  .btn:hover{transform:translateY(-2px)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;background:#120c16;color:#fff;border:1px solid rgba(255,255,255,.12);padding:11px 16px;border-radius:999px;box-shadow:var(--shadow);transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+  .intro-note{margin-top:18px;padding:16px 18px;color:#e6cce2;font-size:.9rem;line-height:1.5}
+  footer{text-align:center;color:#b99ab6;font-size:.78rem;margin-top:18px}
+  @media (max-width:620px){.wrap{padding-top:26px}.quiz,.result{padding:22px}.topbar{grid-template-columns:1fr}.counter{text-align:right}.answer{padding:14px}.question{margin-bottom:18px}.grade-orb{width:125px;height:125px;font-size:2.7rem}}
+</style>
+</head>
+<body>
+<div class="sparkles"></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">The Completely Unscientific Curvature Assessment™</div>
+    <h1 class="gradient-text">PAWG or BAWG?<br>How THICC Are You?</h1>
+    <p class="sub">Twelve questions. Four choices each. One wildly unserious final verdict on leg fullness, thigh power, hip width, and glute magnitude.</p>
+  </section>
+
+  <section id="gameArea">
+    <div class="topbar card">
+      <div class="progress-shell"><div id="progress" class="progress"></div></div>
+      <div id="counter" class="counter">Question 1 of 12</div>
+    </div>
+
+    <div class="quiz card">
+      <div id="questionWrap" class="question-wrap">
+        <div id="qnum" class="qnum">Question 1</div>
+        <div id="question" class="question"></div>
+        <div id="answers" class="answers"></div>
+      </div>
+    </div>
+
+    <div class="meter-card card">
+      <div class="meter-head"><strong>Live THICC-O-Meter</strong><span id="meterText">0 / 60 possible points</span></div>
+      <div class="meter-shell"><div id="meter" class="meter"></div></div>
+      <div id="miniText" class="mini">The machine is warming up. No jeans have been harmed yet.</div>
+    </div>
+
+    <div class="intro-note card">This is a playful body-shape personality quiz, not a health or fitness assessment. The scoring is intentionally silly and exaggerated.</div>
+  </section>
+
+  <section id="resultArea" class="result card hidden">
+    <div id="gradeOrb" class="grade-orb">A</div>
+    <div id="rank" class="rank"></div>
+    <div id="nickname" class="nickname"></div>
+    <div id="scoreline" class="scoreline"></div>
+    <p id="desc" class="desc"></p>
+    <div id="status" class="status"></div>
+
+    <div class="result-meter">
+      <div class="meter-head"><strong>Final THICC-O-Meter</strong><span id="finalMeterText"></span></div>
+      <div class="meter-shell"><div id="finalMeter" class="meter"></div></div>
+      <div class="result-scale"><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span><span>S+</span></div>
+    </div>
+
+    <div class="buttons">
+      <button id="copyBtn" class="btn primary">Copy My Result</button>
+      <button id="restartBtn" class="btn secondary">Take It Again</button>
+    </div>
+  </section>
+
+  <footer>Made for laughs. Curves come in every shape and size.</footer>
+</main>
+<div id="toast" class="toast">Result copied!</div>
+<script>
+const quiz = [
+{q:"Wearing booty shorts does the following?",a:[
+["Fits normally. Nothing particularly dramatic happens.",1],
+["Shows enough cheek that I have to reconsider leaving the house.",4],
+["Makes people wonder whether the shorts were designed before my glutes arrived.",3],
+["Causes an anime-style bloody-nose emergency within a 30-foot radius.",5]]},
+{q:"You put on a fresh pair of jeans. What happens?",a:[
+["Buttoned, zipped, done. Easy.",1],
+["Waist fits, thighs have entered negotiations.",3],
+["Thighs fit, but now there’s enough room at the waist to store emergency snacks.",5],
+["The jeans make a tiny noise that sounds suspiciously like ‘please… have mercy.’",4]]},
+{q:"When you sit down, your thighs…",a:[
+["Pretty much remain the same.",1],
+["Spread out a little. Normal physics.",2],
+["Expand sideways like somebody activated THIGH MODE.",5],
+["Become two load-bearing structural components of the chair.",4]]},
+{q:"How would you describe your hips?",a:[
+["Mostly straight.",1],
+["There’s definitely some curve there.",2],
+["Doorframes have become my natural predator.",5],
+["If I turn around too quickly, nearby objects are placed at risk.",4]]},
+{q:"Somebody asks you to squeeze through a narrow space between two chairs. Your reaction?",a:[
+["Sure.",1],
+["Turn sideways and proceed carefully.",3],
+["Define narrow.",5],
+["Move the chairs. We’re not conducting unnecessary experiments today.",4]]},
+{q:"What’s your relationship with thigh-high socks?",a:[
+["They are, in fact, thigh-high.",1],
+["They require some adjusting.",2],
+["The elastic is fighting for its life.",5],
+["They started as thigh-highs and somehow became knee socks.",4]]},
+{q:"You walk past a mirror and catch your side profile. What happens?",a:[
+["Yep, that’s me.",1],
+["Okayyy, there’s a little something back there.",3],
+["Double-take. Turn around. Verify findings.",4],
+["Scientists are contacted because the curvature appears statistically significant.",5]]},
+{q:"Your greatest enemy while shopping for pants is…",a:[
+["Finding the right length.",1],
+["Getting them comfortably over my thighs.",4],
+["Finding something that fits both my waist AND hips.",5],
+["The fitting-room attendant asking, ‘Everything going okay in there?’",3]]},
+{q:"What happens when you run up a flight of stairs?",a:[
+["I run up the stairs. That’s it.",1],
+["There’s some noticeable movement.",2],
+["My lower half develops its own secondary motion system.",4],
+["Somewhere, a seismograph files an incident report.",5]]},
+{q:"Pick the most accurate description of your thighs.",a:[
+["Lean and relatively slim.",1],
+["Soft with some fullness.",3],
+["Thick enough that they are permanently acquainted.",5],
+["Two absolute units operating under independent management.",4]]},
+{q:"You buy a cute skirt online. When it arrives…",a:[
+["It fits exactly like the picture.",1],
+["It’s slightly shorter in the back than advertised.",3],
+["Front: respectable. Back: WE HAVE A SITUATION.",5],
+["Whatever mannequin modeled this garment clearly did not possess my specifications.",4]]},
+{q:"Final examination: You drop your phone behind the couch and bend down to pick it up. What happens?",a:[
+["I retrieve my phone. End of story.",1],
+["My outfit stretches a little.",2],
+["I hear fabric making sounds fabric should not make.",4],
+["Everybody in the room suddenly discovers something fascinating on the opposite wall.",5]]}
+];
+
+const results = [
+{min:12,max:19,grade:"D",rank:"Lightweight Division",nick:"The Slim Jim",status:"THICC Status: Loading…",desc:"The THICC-O-Meter detected minimal lower-body mass but maximum aerodynamic efficiency. Your legs and hips aren’t trying to dominate the room; they’re simply minding their business. Jeans fear nothing. Chairs remain structurally relaxed. Doorframes barely notice your arrival."},
+{min:20,max:26,grade:"C",rank:"Curvature Apprentice",nick:"Lil’ Bit O’ Cake",status:"THICC Status: Cake detected.",desc:"There’s something cooking, but the bakery hasn’t opened for full-time business yet. You’ve got noticeable softness and shape in the legs, hips, thighs, or glutes, but clothing manufacturers haven’t officially declared you an enemy of standardized sizing."},
+{min:27,max:33,grade:"B",rank:"Certified Curve Carrier",nick:"The Sneaky Thicc",status:"THICC Status: Stealth technology activated.",desc:"This is dangerous territory because people might underestimate you. Loose clothes? Completely ordinary. Leggings? Plot twist. You’ve achieved that mysterious middle ground where the hips and thighs suddenly reveal considerably more curvature than expected."},
+{min:34,max:40,grade:"A",rank:"Heavyweight Hip Technician",nick:"The Hourglass Menace",status:"THICC Status: Certified.",desc:"Congratulations. Your lower-body geometry has officially become somebody else’s engineering problem. Waist-to-hip ratios are getting dramatic. Jeans require strategic purchasing. Shorts occasionally become shorter without receiving permission. You don’t simply wear pants. Pants must successfully contain you."},
+{min:41,max:47,grade:"S",rank:"Elite THICC Operative",nick:"The PAWGTAGONIST",status:"THICC Status: Elite-class.",desc:"You aren’t a supporting character anymore. You’re the PAWGTAGONIST. Thick thighs? Check. Pronounced hips? Check. Serious glute presence? Check. Your wardrobe operates under constant mechanical stress, and buying jeans involves balancing two incompatible requirements: fits waist and survives hips."},
+{min:48,max:54,grade:"S+",rank:"Maximum Curvature Specialist",nick:"The BAWG Boss",status:"THICC Status: Maximum authorized curvature.",desc:"We have exceeded ordinary PAWG parameters. Welcome to BAWG territory. Your thighs aren’t accessories. They’re infrastructure. Your hips have presence. Your glutes have gravitational influence. Certain shorts have looked upon you and simply accepted defeat."},
+{min:55,max:60,grade:"S+",rank:"Omega-Class THICC Entity",nick:"The Absolute Bakery",status:"FINAL THICC STATUS: S+ LEGENDARY — ABSOLUTE UNIT.",desc:"Good heavens. The machine wasn’t designed for these readings. You didn’t bring cake. You didn’t bring the bakery. You are the entire commercial baking industry. Thighs: Omega Class. Hips: Maximum Width Protocol. Glutes: Structural hazard. Jeans: Missing in action."}
+];
+
+let index=0,score=0;
+const el=id=>document.getElementById(id);
+const letters=["A","B","C","D"];
+
+function render(){
+  const item=quiz[index];
+  el("qnum").textContent=`Question ${index+1}`;
+  el("question").textContent=item.q;
+  el("counter").textContent=`Question ${index+1} of ${quiz.length}`;
+  el("progress").style.width=`${(index/quiz.length)*100}%`;
+  const box=el("answers"); box.innerHTML="";
+  item.a.forEach((ans,i)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.innerHTML=`<span class="badge">${letters[i]}</span><span>${ans[0]}</span>`;
+    b.onclick=()=>choose(ans[1]);
+    box.appendChild(b);
+  });
+  el("questionWrap").classList.remove("question-wrap"); void el("questionWrap").offsetWidth; el("questionWrap").classList.add("question-wrap");
+}
+function choose(points){
+  score+=points; index++;
+  updateMeter();
+  if(index<quiz.length) render(); else finish();
+}
+function updateMeter(){
+  const pct=(score/60)*100;
+  el("meter").style.width=`${pct}%`;
+  el("meterText").textContent=`${score} / 60 possible points`;
+  let txt="The machine is warming up. No jeans have been harmed yet.";
+  if(score>=15) txt="Curvature readings detected. The denim department has been notified.";
+  if(score>=28) txt="Sneaky THICC energy rising. Structural calculations underway.";
+  if(score>=40) txt="Dangerously powerful readings. Doorframes are now on alert.";
+  if(score>=50) txt="Critical bakery levels. The machine is making concerning noises.";
+  el("miniText").textContent=txt;
+}
+function finish(){
+  el("gameArea").classList.add("hidden");
+  el("resultArea").classList.remove("hidden");
+  const r=results.find(x=>score>=x.min&&score<=x.max);
+  el("gradeOrb").textContent=r.grade;
+  el("rank").textContent=r.rank;
+  el("nickname").textContent=r.nick;
+  el("scoreline").textContent=`You scored ${score} out of 60 points.`;
+  el("desc").textContent=r.desc;
+  el("status").textContent=r.status;
+  el("finalMeter").style.width="0";
+  el("finalMeterText").textContent=`${score}/60`;
+  requestAnimationFrame(()=>setTimeout(()=>el("finalMeter").style.width=`${(score/60)*100}%`,80));
+  document.title=`${r.grade} — ${r.nick} | PAWG or BAWG?`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function restart(){
+  index=0;score=0;
+  el("resultArea").classList.add("hidden");
+  el("gameArea").classList.remove("hidden");
+  el("meter").style.width="0";el("meterText").textContent="0 / 60 possible points";
+  el("miniText").textContent="The machine is warming up. No jeans have been harmed yet.";
+  document.title="PAWG or BAWG? How THICC Are You?";
+  render();window.scrollTo({top:0,behavior:"smooth"});
+}
+function copyResult(){
+  const r=results.find(x=>score>=x.min&&score<=x.max);
+  const text=`I took “PAWG or BAWG? How THICC Are You?” and got ${r.grade} — ${r.nick} (${r.rank}) with ${score}/60 points. ${r.status}`;
+  navigator.clipboard?.writeText(text).then(showToast).catch(()=>fallbackCopy(text));
+}
+function fallbackCopy(text){
+  const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();showToast();
+}
+function showToast(){el("toast").classList.add("show");setTimeout(()=>el("toast").classList.remove("show"),1600)}
+el("restartBtn").onclick=restart;el("copyBtn").onclick=copyResult;
+render();updateMeter();
+</script>
+</body>
+</html>
